@@ -8,7 +8,7 @@ Standards for working on the **Inception-of-Things** project as a team.
 
 | Part | Scope | Primary owner |
 | --- | --- | --- |
-| `p1` | Vagrant, two-node K3s cluster, server/agent provisioning | `luis-fif` |
+| `p1` | Vagrant, two-node K3s cluster, server/agent provisioning | `alehenri` |
 | `p2` | Single-node K3s, three applications, Services, Ingress | `brunmart` |
 | `p3` | Docker, K3d, ArgoCD, GitOps, `dev` namespace | `viceda-s` |
 | `bonus` | Local GitLab integration in the `gitlab` namespace | Shared |
