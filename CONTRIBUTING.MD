@@ -19,6 +19,28 @@ the right reviewer when a pull request touches a given path.
 
 ---
 
+## Environment & VM specifications
+
+Because `p1` and `p2` rely on nested virtualization (Vagrant + VirtualBox inside a host VM), all team members should align on baseline hardware specs so provisioning behaves consistently across machines.
+
+### Host VM (primary development environment)
+
+- **CPU:** 4 vCPUs with nested virtualization (`VT-x` / `AMD-V`) enabled.
+- **RAM:** 8 GB minimum for `p1`–`p3`; 10–12 GB recommended when running the local GitLab instance in `bonus`.
+- **Disk:** 30–40 GB free space (for Vagrant boxes, container images, and snapshots).
+- **OS:** Latest stable Linux distribution (e.g., Debian or Ubuntu).
+
+### Guest VMs (Vagrant nodes in `p1` and `p2`)
+
+- **CPU:** 1 vCPU per node (Server and Agent).
+- **RAM:** 512–1024 MB per node (1024 MB recommended to prevent OOM stalls during K3s startup).
+- **OS:** Latest stable minimal Linux image (no GUI).
+- **Networking:** Private host-only network using static IPs:
+  - `p1`: `192.168.56.110` (Server) and `192.168.56.111` (Agent).
+  - `p2`: `192.168.56.110` (Single-node Server).
+
+---
+
 ## Branch strategy
 
 This project uses **[GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)**:
